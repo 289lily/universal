@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Universe ∞ - 情绪宇宙</title>
+    <style>
+        /* CSS Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #020617;
+            color: #f1f5f9;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(2, 6, 23, 0.8);
+            border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #4f46e5, #ec4899, #f59e0b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            background: linear-gradient(90deg, #fbbf24, #f472b6, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: #64748b;
+            font-family: monospace;
+        }
+
+        /* Top Controls */
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .mute-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-family: monospace;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #334155;
+            background: rgba(15, 23, 42, 0.5);
+            color: #64748b;
+        }
+
+        .mute-btn:hover {
+            border-color: #475569;
+        }
+
+        .mute-btn.active {
+            border-color: rgba(16, 185, 129, 0.5);
+            background: rgba(6, 78, 59, 0.3);
+            color: #34d399;
+        }
+
+        .mode-toggle {
+            display: flex;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+            padding: 2px;
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .mode-btn {
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 500;
+            background: transparent;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn:hover {
+            color: #f1f5f9;
+        }
+
+        .mode-btn.active {
+            background: #4f46e5;
+            color: white;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            height: 100vh;
+            padding-top: 72px;
+        }
+
+        /* Canvas Area */
+        .canvas-area {
+            flex: 1;
+            position: relative;
+            background: #020617;
+        }
+
+        #three-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* HUD Info */
+        .hud-info {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 16px;
+            backdrop-filter: blur(4px);
+            max-width: 280px;
+        }
+
+        .hud-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .hud-header span {
+            font-size: 11px;
+            font-family: monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #94a3b8;
+        }
+
+        .hud-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .hud-desc {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .hud-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(30, 41, 59, 0.8);
+        }
+
+        .stat-box {
+            background: rgba(2, 6, 23, 0.5);
+            padding: 4px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 9px;
+            color: #64748b;
+            font-family: monospace;
+            display: block;
+        }
+
+        .stat-value {
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* Analysis Panel */
+        .analysis-panel {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(71, 85, 105, 0.6);
+            border-radius: 12px;
+            padding: 14px;
+            backdrop-filter: blur(8px);
+            display: none;
+        }
+
+        .analysis-panel.show {
+            display: block;
+        }
+
+        .analysis-label {
+            font-size: 11px;
+            font-family: monospace;
+            color: #64748b;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .projection-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .projection-btn {
+            padding: 6px 12px;
+            font-size: 11px;
+            font-family: monospace;
+            text-align: left;
+            background: #1e293b;
+            border: none;
+            border-radius: 4px;
+            color: #cbd5e1;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .projection-btn:hover {
+            background: #334155;
+        }
+
+        .projection-btn.active {
+            background: #4f46e5;
+            color: white;
+            font-weight: bold;
+        }
+
+        .projection-btn small {
+            font-size: 9px;
+            opacity: 0.75;
+        }
+
+        /* Bottom Controls */
+        .bottom-controls {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            z-index: 10;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: space-between;
+        }
+
+        .time-slider {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            max-width: 448px;
+            backdrop-filter: blur(8px);
+        }
+
+        .slider-container {
+            flex: 1;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            font-family: monospace;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        .slider-value {
+            color: #818cf8;
+            font-weight: bold;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 4px;
+            background: #1e293b;
+            border-radius: 9999px;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #6366f1;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .physics-toggle {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(8px);
+        }
+
+        .physics-toggle span {
+            font-size: 11px;
+            font-family: monospace;
+            color: #64748b;
+        }
+
+        .physics-btn {
+            padding: 4px 12px;
+            font-size: 11px;
+            font-family: monospace;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .physics-btn.active {
+            background: rgba(79, 70, 229, 0.8);
+            color: white;
+        }
+
+        .physics-btn:not(.active) {
+            background: #1e293b;
+            color: #64748b;
+        }
+
+        /* Side Panel */
+        .side-panel {
+            width: 380px;
+            background: rgba(15, 23, 42, 0.4);
+            border-left: 1px solid rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .panel-section {
+            padding: 20px;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fbbf24;
+            margin-bottom: 6px;
+        }
+
+        .section-header h3 {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .panel-section h2 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+
+        .panel-section p {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+
+        label .value {
+            font-family: monospace;
+            color: #818cf8;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #f1f5f9;
+            font-size: 13px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+        }
+
+        .presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .preset-btn {
+            padding: 6px 10px;
+            font-size: 11px;
+            border: 1px solid #334155;
+            background: rgba(15, 23, 42, 0.5);
+            color: #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .preset-btn:hover {
+            border-color: #6366f1;
+            color: #818cf8;
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.selected {
+            border-color: white;
+            box-shadow: 0 0 0 2px #0f172a;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Inspector */
+        .inspector-content {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .inspector-text {
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        .inspector-empty {
+            color: #475569;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .space-y-3 > * + * {
+            margin-top: 0.75rem;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .items-start {
+            align-items: flex-start;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .gap-2 {
+            gap: 0.5rem;
+        }
+        
+        .grid {
+            display: grid;
+        }
+        
+        .grid-cols-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        
+        .gap-1\.5 {
+            gap: 0.375rem;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .py-8 {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .animate-ping {
+            animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        
+        @keyframes ping {
+            75%, 100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        .db-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .db-btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid #334155;
+            background: transparent;
+            color: #94a3b8;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .db-btn:hover {
+            background: #1e293b;
+            color: #f1f5f9;
+        }
+
+        .db-btn.danger {
+            border-color: #7f1d1d;
+            color: #fca5a5;
+        }
+
+        .db-btn.danger:hover {
+            background: #7f1d1d;
+        }
+
+        /* Help Tip */
+        .help-tip {
+            position: absolute;
+            bottom: 64px;
+            left: 16px;
+            font-size: 10px;
+            color: #475569;
+            font-family: monospace;
+            z-index: 10;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .side-panel {
+                width: 100%;
+                max-height: 50vh;
+            }
+            .help-tip {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 2v20M2 12h20"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <h1>Emotion Universe ∞</h1>
+                <p>Data-Driven Emotional Cosmos System</p>
+            </div>
+        </div>
+        <div class="controls">
+            <button class="mute-btn" id="mute-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                </svg>
+                <span>音景：已静音</span>
+            </button>
+            <div class="mode-toggle">
+                <button class="mode-btn active" data-mode="universe">🌌 沉浸宇宙</button>
+                <button class="mode-btn" data-mode="analysis">🎛 理性分析</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Canvas Area -->
+        <div class="canvas-area">
+            <canvas id="three-canvas"></canvas>
+
+            <!-- HUD Info -->
+            <div class="hud-info">
+                <div class="hud-header">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    <span>星系当前场强</span>
+                </div>
+                <h2 class="hud-title" id="dominant-mood">未探测到星体</h2>
+                <p class="hud-desc" id="mood-desc">请发射情绪记录以孵化星系。</p>
+                <div class="hud-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">Pleasure</span>
+                        <span class="stat-value" style="color: #34d399" id="stat-p">0.00</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Arousal</span>
+                        <span class="stat-value" style="color: #facc15" id="stat-a">0.00</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Dominance</span>
+                        <span class="stat-value" style="color: #60a5fa" id="stat-d">0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Panel -->
+            <div class="analysis-panel" id="analysis-panel">
+                <span class="analysis-label">正交二维投影面选择:</span>
+                <div class="projection-buttons">
+                    <button class="projection-btn active" data-plane="PA">
+                        <span>P-A 平面 (愉悦度 - 唤醒度)</span>
+                        <small>情绪环形模型</small>
+                    </button>
+                    <button class="projection-btn" data-plane="PD">
+                        <span>P-D 平面 (愉悦度 - 掌控度)</span>
+                        <small>心理防卫模型</small>
+                    </button>
+                    <button class="projection-btn" data-plane="AD">
+                        <span>A-D 平面 (唤醒度 - 掌控度)</span>
+                        <small>行为动力模型</small>
+                    </button>
+                </div>
+                <div style="margin-top: 12px; padding-top: 8px; border-top: 1px solid #1e293b; font-size: 10px; color: #64748b; line-height: 1.5;">
+                    🔬 轴网指示: <span style="color: #f87171">X 轴 (愉悦 P)</span> | <span style="color: #34d399">Y 轴 (唤醒 A)</span> | <span style="color: #60a5fa">Z 轴 (掌控 D)</span>
+                </div>
+            </div>
+
+            <!-- Bottom Controls -->
+            <div class="bottom-controls">
+                <div class="time-slider">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <div class="slider-container">
+                        <div class="slider-header">
+                            <span>时间回溯 (历史演化)</span>
+                            <span class="slider-value" id="time-value">100% 历史跨度</span>
+                        </div>
+                        <input type="range" id="time-slider" min="10" max="100" value="100">
+                    </div>
+                </div>
+                <div class="physics-toggle">
+                    <span>引力坍缩 (相似情绪轻微吸引):</span>
+                    <button class="physics-btn active" id="physics-btn">🟢 动态引力场</button>
+                </div>
+            </div>
+
+            <div class="help-tip">
+                ℹ️ 鼠标移动触发镜头缓动 | 滚轮缩放星云尺寸 | 点击星体可进行深层心理学分析
+            </div>
+        </div>
+
+        <!-- Side Panel -->
+        <aside class="side-panel">
+            <div class="panel-section">
+                <div class="section-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2">
+                        <path d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z"/>
+                    </svg>
+                    <h3>星尘发生仪 (Mood Alchemist)</h3>
+                </div>
+                <h2>孵化新的情感微星</h2>
+                <p>把你的感受填入下方，用科学的 PAD 坐标定义情绪在宇宙中的位置，然后发射它！每一颗星球都是独特的心理印记。</p>
+            </div>
+
+            <div class="panel-section">
+                <div class="presets" id="presets"></div>
+
+                <form id="emotion-form">
+                    <div class="form-group">
+                        <label>
+                            情绪日记内容
+                            <span class="value" id="char-count">0 / 500</span>
+                        </label>
+                        <textarea id="content" placeholder="今天你感受到了什么？写下任何你想记录的情绪..." maxlength="500"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            P - 愉悦度 (Valence)
+                            <span class="value" id="valence-value">0.00</span>
+                        </label>
+                        <input type="range" id="valence" min="-100" max="100" value="0">
+                        <div style="display: flex; justify-content: space-between; font-size: 9px; color: #475569; margin-top: 2px;">
+                            <span>😢 消极痛苦 (-1)</span>
+                            <span>中性 (0)</span>
+                            <span>积极快乐 (+1) 😊</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            A - 唤醒度 (Arousal)
+                            <span class="value" id="arousal-value">0.00</span>
+                        </label>
+                        <input type="range" id="arousal" min="-100" max="100" value="0">
+                        <div style="display: flex; justify-content: space-between; font-size: 9px; color: #475569; margin-top: 2px;">
+                            <span>😴 休眠平静 (-1)</span>
+                            <span>中性 (0)</span>
+                            <span>激动兴奋 (+1) 🎉</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            D - 掌控度 (Dominance)
+                            <span class="value" id="dominance-value">0.00</span>
+                        </label>
+                        <input type="range" id="dominance" min="-100" max="100" value="0">
+                        <div style="display: flex; justify-content: space-between; font-size: 9px; color: #475569; margin-top: 2px;">
+                            <span>😰 被动无助 (-1)</span>
+                            <span>中性 (0)</span>
+                            <span>主动主控 (+1) 💪</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            情绪强度 (Intensity)
+                            <span class="value" id="intensity-value">0.70</span>
+                        </label>
+                        <input type="range" id="intensity" min="0" max="100" value="70">
+                    </div>
+
+                    <div class="form-group">
+                        <label>情绪类别</label>
+                        <div class="color-picker" id="color-picker"></div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        🚀 发射这颗情绪星球
+                    </button>
+                </form>
+            </div>
+
+            <div class="panel-section" id="inspector-section">
+                <div class="section-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                    </svg>
+                    <h3>星际心理分析师</h3>
+                </div>
+                <div id="inspector-container">
+                    <div class="py-8 text-center text-slate-500 space-y-2">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" class="mx-auto animate-bounce">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        <p class="text-xs font-mono">暂无选中的星体</p>
+                        <p class="text-[10px] text-slate-600 px-4">
+                            请在3D宇宙中用鼠标点击任意情绪星体，或发射新的情绪，以解析深度心理学共振报告。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section" style="border-bottom: none;">
+                <div class="section-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                    </svg>
+                    <h3>宇宙控制台</h3>
+                </div>
+                <h2>数据库管理</h2>
+                <p>重置或清空你的情绪宇宙。</p>
+                <div style="margin-top: 12px;" class="db-actions">
+                    <button class="db-btn" id="reset-btn">🔄 重置为预设数据</button>
+                    <button class="db-btn danger" id="clear-btn">💀 清空所有数据</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // ==============================
+        // Data & Configuration
+        // ==============================
+        
+        const CATEGORY_INFO = {
+            Joy: { label: '喜悦 (Joy)', desc: '正向效价、高唤醒、强掌控感。带来探索欲与社交冲动。', color: '#fbbf24' },
+            Serenity: { label: '宁静 (Serenity)', desc: '正向效价、低唤醒、中高掌控。体现心理安全的恢复与舒缓状态。', color: '#10b981' },
+            Sadness: { label: '忧郁 (Sadness)', desc: '负向效价、低唤醒、低掌控。促进个体的内心反思与情感排毒。', color: '#3b82f6' },
+            Anger: { label: '愤怒 (Anger)', desc: '负向效价、高唤醒、中度掌控。防御机制的自我激活，用以应对侵犯。', color: '#ef4444' },
+            Fear: { label: '恐惧 (Fear)', desc: '负向效价、极高唤醒、极低掌控。代表对外界未知威胁的生理警觉状态。', color: '#8b5cf6' },
+            Wonder: { label: '惊奇 (Wonder)', desc: '偏正向、中唤醒、略低掌控。遇到庞大美好事物时的精神震撼与谦逊感。', color: '#06b6d4' }
+        };
+
+        const MOOD_PRESETS = [
+            { name: '深度宁静', content: '冬日温和的阳光照在身上，抱着温热的红茶，什么也不想，只有安详与自在。', valence: 0.8, arousal: -0.7, dominance: 0.5, intensity: 0.75, category: 'Serenity', color: '#10b981' },
+            { name: '狂喜自豪', content: '太棒了！经过无数次的调试和努力，项目终于成功发布，努力得到了回报！', valence: 0.95, arousal: 0.85, dominance: 0.9, intensity: 0.95, category: 'Joy', color: '#fbbf24' },
+            { name: '代码焦虑', content: '马上就要提交了，编译却报了十几个未知错误，完全理不出头绪，心里乱作一团。', valence: -0.7, arousal: 0.8, dominance: -0.6, intensity: 0.85, category: 'Fear', color: '#8b5cf6' },
+            { name: '狂暴怒火', content: '毫无诚信的指责让人忍无可忍！明明是对方的过失却要我来承担，愤怒到了极点！', valence: -0.85, arousal: 0.95, dominance: 0.4, intensity: 0.9, category: 'Anger', color: '#ef4444' },
+            { name: '释怀忧郁', content: '听着雨水敲打窗台的声音，翻看多年前发黄的照片，有一些伤感，也有温暖的释怀。', valence: -0.3, arousal: -0.5, dominance: 0.1, intensity: 0.6, category: 'Sadness', color: '#3b82f6' },
+            { name: '宇宙敬畏', content: '仰望无垠的深空，看到繁星闪烁，深刻感受到生命的渺小与宇宙奇迹的宏大壮丽。', valence: 0.75, arousal: 0.4, dominance: -0.2, intensity: 0.85, category: 'Wonder', color: '#06b6d4' }
+        ];
+
+        const SEED_EMOTIONS = [
+            { content: '在初夏的清晨散步，微风拂过脸颊，听着树叶沙沙作响，内心感到无比的澄明与宁静。', valence: 0.85, arousal: -0.5, dominance: 0.6, intensity: 0.75, category: 'Serenity', color: '#10b981', createdAt: Date.now() - 1000 * 60 * 60 * 24 * 5 },
+            { content: '项目上线发布顺利，所有的单元测试全部通过，成就感瞬间拉满！', valence: 0.9, arousal: 0.8, dominance: 0.85, intensity: 0.95, category: 'Joy', color: '#fbbf24', createdAt: Date.now() - 1000 * 60 * 60 * 24 * 4 },
+            { content: '和多年未见的老友在街角咖啡馆重逢，聊起过去的糗事，笑得眼泪都流出来了。', valence: 0.95, arousal: 0.65, dominance: 0.5, intensity: 0.85, category: 'Joy', color: '#f59e0b', createdAt: Date.now() - 1000 * 60 * 60 * 24 * 3 },
+            { content: '深夜面对写了三遍还是报错的数据库查询代码，挫败感和焦虑感交织，想摔键盘。', valence: -0.75, arousal: 0.85, dominance: -0.4, intensity: 0.9, category: 'Anger', color: '#ef4444', createdAt: Date.now() - 1000 * 60 * 60 * 18 },
+            { content: '读完那本关于宇宙终极奥秘的科幻小说，仰望夜空，深感人类的渺小与万物的神奇。', valence: 0.65, arousal: 0.4, dominance: -0.3, intensity: 0.8, category: 'Wonder', color: '#06b6d4', createdAt: Date.now() - 1000 * 60 * 60 * 24 * 2 },
+            { content: '听到老歌的旧旋律，突然想起很多年前那个无疾而终的夏天，心中泛起一阵酸楚与释怀。', valence: -0.4, arousal: -0.6, dominance: -0.2, intensity: 0.65, category: 'Sadness', color: '#3b82f6', createdAt: Date.now() - 1000 * 60 * 60 * 24 * 6 },
+            { content: '明天就是关键的答辩了，不知道评委会提什么刁钻的问题，手心出冷汗，心跳有些过快。', valence: -0.65, arousal: 0.75, dominance: -0.7, intensity: 0.85, category: 'Fear', color: '#8b5cf6', createdAt: Date.now() - 1000 * 60 * 60 * 2 },
+            { content: '冬日午后，抱着猫咪在阳台晒太阳，什么也不想，时间慢得像水流，真希望永远定格在此刻。', valence: 0.8, arousal: -0.8, dominance: 0.4, intensity: 0.7, category: 'Serenity', color: '#34d399', createdAt: Date.now() - 1000 * 60 * 60 * 24 * 8 },
+            { content: '下班路上遭遇暴雨突袭，伞被风吹翻，浑身湿透站在屋檐下，感到无助和孤立无援。', valence: -0.6, arousal: 0.3, dominance: -0.5, intensity: 0.75, category: 'Sadness', color: '#60a5fa', createdAt: Date.now() - 1000 * 60 * 60 * 24 * 1 },
+            { content: '在美术馆看到大幅巴洛克油画，那种巨大的视觉冲击力和历史感扑面而来，震撼到无法言语。', valence: 0.7, arousal: 0.6, dominance: -0.1, intensity: 0.88, category: 'Wonder', color: '#22d3ee', createdAt: Date.now() - 1000 * 60 * 60 * 24 * 7 },
+            { content: '无理取闹的客户在电话里疯狂推卸责任，我忍耐着怒火，尽力保持礼貌却感觉快要崩溃。', valence: -0.8, arousal: 0.9, dominance: -0.3, intensity: 0.92, category: 'Anger', color: '#f43f5e', createdAt: Date.now() - 1000 * 60 * 60 * 12 },
+            { content: '一个人在空旷的书房里整理旧照片，灰尘在光柱里飞舞，感到时间无声消逝的平淡忧伤。', valence: -0.3, arousal: -0.7, dominance: 0.1, intensity: 0.5, category: 'Sadness', color: '#1e40af', createdAt: Date.now() - 1000 * 60 * 60 * 24 * 9 },
+            { content: '第一次鼓起勇气在数百人的行业大会上做技术分享，讲完的一刹那，掌声响起，我知道我战胜了恐惧！', valence: 0.88, arousal: 0.92, dominance: 0.95, intensity: 0.98, category: 'Joy', color: '#facc15', createdAt: Date.now() - 1000 * 60 * 60 * 24 * 10 },
+            { content: '突然停电的电梯里一片漆黑，空气有些闷热，四周寂静得可怕，心率持续上升，充满未知恐慌。', valence: -0.75, arousal: 0.88, dominance: -0.9, intensity: 0.95, category: 'Fear', color: '#a78bfa', createdAt: Date.now() - 1000 * 60 * 60 * 6 },
+            { content: '独自走在夜晚的静谧小巷，路灯拉长了身影，晚风吹过，觉得这样安静的独处其实非常充实舒服。', valence: 0.6, arousal: -0.4, dominance: 0.7, intensity: 0.6, category: 'Serenity', color: '#059669', createdAt: Date.now() - 1000 * 60 * 60 * 24 * 11 }
+        ];
+
+        // ==============================
+        // State
+        // ==============================
+        
+        let records = [];
+        let isAnalysisMode = false;
+        let projectionPlane = 'PA';
+        let physicsActive = true;
+        let timeThreshold = 100;
+        let isMuted = true;
+        let selectedCategory = 'Serenity';
+        let selectedColor = '#10b981';
+        let activePlanet = null;
+        
+        let audioContext = null;
+        let masterGain = null;
+        let filterNode = null;
+        let oscNode1 = null;
+        let oscNode2 = null;
+
+        // Three.js variables
+        let scene, camera, renderer, orthoCamera;
+        let planetMeshes = [];
+        let nebulaMaterial = null;
+        let axesGroup = null;
+        let raycaster, mouse;
+        let targetCamX = 0, targetCamY = 0, camZ = 30;
+        let clock = new THREE.Clock();
+        
+        // Orbit controls variables
+        let isDragging = false;
+        let previousMousePosition = { x: 0, y: 0 };
+        let cameraTheta = Math.PI / 4; // horizontal angle - 45 degrees
+        let cameraPhi = Math.PI / 3; // vertical angle - 60 degrees
+        let cameraRadius = 30;
+        let hasMoved = false; // to distinguish click vs drag
+
+        // ==============================
+        // LocalStorage
+        // ==============================
+        
+        function loadData() {
+            const stored = localStorage.getItem('emotion-universe-data');
+            if (stored) {
+                records = JSON.parse(stored);
+            } else {
+                records = SEED_EMOTIONS.map((e, i) => ({ ...e, id: Date.now() + i }));
+                saveData();
+            }
+            updateHUD();
+            updatePlanets();
+        }
+
+        function saveData() {
+            localStorage.setItem('emotion-universe-data', JSON.stringify(records));
+        }
+
+        // ==============================
+        // Audio
+        // ==============================
+        
+        function initAudio() {
+            if (audioContext) return;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioContext = new AudioContextClass();
+                
+                masterGain = audioContext.createGain();
+                masterGain.gain.setValueAtTime(0, audioContext.currentTime);
+                masterGain.connect(audioContext.destination);
+                
+                filterNode = audioContext.createBiquadFilter();
+                filterNode.type = 'lowpass';
+                filterNode.frequency.setValueAtTime(250, audioContext.currentTime);
+                filterNode.Q.setValueAtTime(1.5, audioContext.currentTime);
+                filterNode.connect(masterGain);
+                
+                oscNode1 = audioContext.createOscillator();
+                oscNode1.type = 'triangle';
+                oscNode1.frequency.setValueAtTime(55, audioContext.currentTime);
+                oscNode1.connect(filterNode);
+                oscNode1.start();
+                
+                oscNode2 = audioContext.createOscillator();
+                oscNode2.type = 'sine';
+                oscNode2.frequency.setValueAtTime(82.4, audioContext.currentTime);
+                oscNode2.connect(filterNode);
+                oscNode2.start();
+            } catch (e) {
+                console.error('Web Audio API not supported', e);
+            }
+        }
+
+        function updateAudio() {
+            if (!audioContext || !masterGain) return;
+            
+            masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.12, audioContext.currentTime, 0.1);
+            
+            if (records.length > 0 && !isMuted) {
+                const avgValence = records.reduce((a, r) => a + r.valence, 0) / records.length;
+                const avgArousal = records.reduce((a, r) => a + r.arousal, 0) / records.length;
+                
+                const cutoffFreq = 200 + (avgArousal + 1) * 250;
+                if (filterNode) filterNode.frequency.setTargetAtTime(cutoffFreq, audioContext.currentTime, 0.8);
+                
+                const baseFreq1 = 55 * (1 + avgValence * 0.15);
+                const baseFreq2 = 82.4 * (1 + avgValence * 0.15);
+                
+                if (oscNode1) oscNode1.frequency.setTargetAtTime(baseFreq1, audioContext.currentTime, 1.2);
+                if (oscNode2) oscNode2.frequency.setTargetAtTime(baseFreq2, audioContext.currentTime, 1.2);
+            }
+        }
+
+        function playBell(freq = 523.25) {
+            if (!audioContext || isMuted) return;
+            try {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioContext.currentTime);
+                
+                gain.gain.setValueAtTime(0, audioContext.currentTime);
+                gain.gain.linearRampToValueAtTime(0.15, audioContext.currentTime + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 1.8);
+                
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                
+                osc.start();
+                osc.stop(audioContext.currentTime + 2);
+            } catch (e) {}
+        }
+
+        // ==============================
+        // Three.js Setup
+        // ==============================
+        
+        function initThree() {
+            const canvas = document.getElementById('three-canvas');
+            const container = canvas.parentElement;
+            
+            scene = new THREE.Scene();
+            
+            camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+            // Initial camera position using spherical coordinates
+            camera.position.x = cameraRadius * Math.sin(cameraPhi) * Math.sin(cameraTheta);
+            camera.position.y = cameraRadius * Math.cos(cameraPhi);
+            camera.position.z = cameraRadius * Math.sin(cameraPhi) * Math.cos(cameraTheta);
+            
+            orthoCamera = new THREE.OrthographicCamera(-16 * (container.clientWidth/container.clientHeight), 16 * (container.clientWidth/container.clientHeight), 16, -16, 0.1, 1000);
+            orthoCamera.position.set(0, 0, 30);
+            
+            renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+            scene.add(ambientLight);
+            
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            dirLight.position.set(5, 10, 7);
+            scene.add(dirLight);
+            
+            const pointLight = new THREE.PointLight(0x60a5fa, 2, 50);
+            pointLight.position.set(0, 0, 0);
+            scene.add(pointLight);
+            
+            const nebulaGeo = new THREE.SphereGeometry(100, 64, 64);
+            nebulaMaterial = new THREE.ShaderMaterial({
+                uniforms: {
+                    u_time: { value: 0 },
+                    u_mood_color: { value: new THREE.Color('#1e1b4b') },
+                    u_intensity: { value: 0.7 }
+                },
+                vertexShader: `
+                    varying vec3 vWorldPosition;
+                    void main() {
+                        vWorldPosition = normalize(position);
+                        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                    }
+                `,
+                fragmentShader: `
+                    uniform float u_time;
+                    uniform vec3 u_mood_color;
+                    uniform float u_intensity;
+                    varying vec3 vWorldPosition;
+                    
+                    float hash(vec2 p) { return fract(sin(1.0 + dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+                    float noise(vec2 p) {
+                        vec2 i = floor(p);
+                        vec2 f = fract(p);
+                        vec2 u = f * f * (3.0 - 2.0 * f);
+                        return mix(mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+                                   mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+                    }
+                    float fbm(vec2 p) {
+                        float v = 0.0;
+                        float a = 0.5;
+                        vec2 shift = vec2(100.0);
+                        mat2 rot = mat2(cos(0.5), sin(0.5), -sin(0.5), cos(0.5));
+                        for (int i = 0; i < 4; ++i) {
+                            v += a * noise(p);
+                            p = rot * p * 2.0 + shift;
+                            a *= 0.5;
+                        }
+                        return v;
+                    }
+                    
+                    void main() {
+                        vec3 dir = normalize(vWorldPosition);
+                        
+                        // Spherical coordinate mapping
+                        float u = atan(dir.z, dir.x) / (2.0 * 3.14159265359) + 0.5;
+                        float v = acos(dir.y) / 3.14159265359;
+                        vec2 uv = vec2(u, v);
+                        
+                        float t = u_time * 0.04;
+                        
+                        vec2 sp = uv * 8.0;
+                        
+                        float q = fbm(sp * 1.5 + vec2(t, t * 0.3));
+                        float r = fbm(sp * 2.0 + vec2(q + t * 0.5, q - t * 0.2));
+                        float f = fbm(sp * 1.2 + vec2(r + t * 0.1));
+                        
+                        vec3 bg = vec3(0.01, 0.01, 0.03);
+                        vec3 nebulaColor = mix(vec3(0.04, 0.02, 0.08), u_mood_color, f * u_intensity);
+                        vec3 final = mix(bg, nebulaColor, f * 1.3);
+                        
+                        gl_FragColor = vec4(final, 1.0);
+                    }
+                `,
+                depthWrite: false,
+                transparent: true,
+                side: THREE.BackSide
+            });
+            
+            const nebulaSphere = new THREE.Mesh(nebulaGeo, nebulaMaterial);
+            scene.add(nebulaSphere);
+            
+            const starCount = 4000;
+            const starGeo = new THREE.BufferGeometry();
+            const positions = new Float32Array(starCount * 3);
+            const colors = new Float32Array(starCount * 3);
+            const sizes = new Float32Array(starCount);
+            
+            for (let i = 0; i < starCount; i++) {
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(Math.random() * 2 - 1);
+                const dist = 30 + Math.random() * 60;
+                
+                positions[i*3] = Math.sin(phi) * Math.cos(theta) * dist;
+                positions[i*3+1] = Math.sin(phi) * Math.sin(theta) * dist;
+                positions[i*3+2] = Math.cos(phi) * dist;
+                
+                // More varied colors: white, blue, yellow, red
+                const colorChoice = Math.random();
+                let r, g, b;
+                if (colorChoice < 0.6) {
+                    // White/blue stars
+                    r = 0.7 + Math.random() * 0.3;
+                    g = 0.8 + Math.random() * 0.2;
+                    b = 1.0;
+                } else if (colorChoice < 0.8) {
+                    // Yellow stars
+                    r = 1.0;
+                    g = 0.9 + Math.random() * 0.1;
+                    b = 0.6 + Math.random() * 0.2;
+                } else {
+                    // Red stars
+                    r = 1.0;
+                    g = 0.6 + Math.random() * 0.3;
+                    b = 0.5 + Math.random() * 0.3;
+                }
+                
+                colors[i*3] = r;
+                colors[i*3+1] = g;
+                colors[i*3+2] = b;
+                
+                // Varied sizes
+                sizes[i] = 0.06 + Math.random() * 0.14;
+            }
+            
+            starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            starGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            starGeo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+            
+            const starMat = new THREE.ShaderMaterial({
+                uniforms: {},
+                vertexShader: `
+                    attribute float aSize;
+                    attribute vec3 color;
+                    varying vec3 vColor;
+                    void main() {
+                        vColor = color;
+                        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+                        gl_PointSize = aSize * (300.0 / -mvPosition.z);
+                        gl_Position = projectionMatrix * mvPosition;
+                    }
+                `,
+                fragmentShader: `
+                    varying vec3 vColor;
+                    void main() {
+                        float r = distance(gl_PointCoord, vec2(0.5));
+                        if (r > 0.5) discard;
+                        float alpha = 1.0 - smoothstep(0.3, 0.5, r);
+                        gl_FragColor = vec4(vColor, alpha * 0.95);
+                    }
+                `,
+                transparent: true,
+                blending: THREE.AdditiveBlending
+            });
+            
+            const stars = new THREE.Points(starGeo, starMat);
+            scene.add(stars);
+            
+            axesGroup = new THREE.Group();
+            scene.add(axesGroup);
+            
+            function createAxis(dir, color, length) {
+                const points = [dir.clone().multiplyScalar(-length), dir.clone().multiplyScalar(length)];
+                const geo = new THREE.BufferGeometry().setFromPoints(points);
+                const mat = new THREE.LineBasicMaterial({ color, opacity: 0.4, transparent: true });
+                const line = new THREE.Line(geo, mat);
+                axesGroup.add(line);
+            }
+            
+            createAxis(new THREE.Vector3(1,0,0), 0xef4444, 15);
+            createAxis(new THREE.Vector3(0,1,0), 0x10b981, 15);
+            createAxis(new THREE.Vector3(0,0,1), 0x3b82f6, 15);
+            
+            raycaster = new THREE.Raycaster();
+            mouse = new THREE.Vector2();
+            
+            renderer.domElement.addEventListener('click', onCanvasClick);
+            renderer.domElement.addEventListener('mousedown', onMouseDown);
+            window.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('mouseup', onMouseUp);
+            renderer.domElement.addEventListener('mouseleave', onMouseLeave);
+            renderer.domElement.addEventListener('wheel', onWheel);
+            window.addEventListener('resize', onResize);
+            
+            axesGroup.visible = false;
+            
+            animate();
+        }
+
+        function onCanvasClick(event) {
+            if (hasMoved) return; // If dragged, don't process as click
+            const rect = renderer.domElement.getBoundingClientRect();
+            mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+            
+            const currentCam = isAnalysisMode ? orthoCamera : camera;
+            raycaster.setFromCamera(mouse, currentCam);
+            
+            const targets = planetMeshes.map(p => p.mesh.children[0]);
+            const intersects = raycaster.intersectObjects(targets);
+            
+            if (intersects.length > 0) {
+                const hit = intersects[0].object;
+                const parent = hit.parent;
+                const found = planetMeshes.find(p => p.mesh === parent);
+                if (found) {
+                    inspectPlanet(found.record);
+                }
+            }
+        }
+
+        function onMouseDown(event) {
+            isDragging = true;
+            hasMoved = false;
+            previousMousePosition = {
+                x: event.clientX,
+                y: event.clientY
+            };
+        }
+
+        function onMouseMove(event) {
+            if (isDragging && !isAnalysisMode) {
+                const deltaX = event.clientX - previousMousePosition.x;
+                const deltaY = event.clientY - previousMousePosition.y;
+                
+                if (Math.abs(deltaX) > 2 || Math.abs(deltaY) > 2) {
+                    hasMoved = true;
+                }
+                
+                cameraTheta -= deltaX * 0.005;
+                cameraPhi -= deltaY * 0.005;
+                
+                // Clamp vertical angle to prevent flipping
+                cameraPhi = Math.max(0.1, Math.min(Math.PI - 0.1, cameraPhi));
+                
+                previousMousePosition = {
+                    x: event.clientX,
+                    y: event.clientY
+                };
+            } else if (!isDragging && !isAnalysisMode) {
+                // Subtle drift based on mouse position for idle movement
+                const rect = renderer.domElement.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                
+                // Apply gentle drift to angles
+                cameraTheta += x * 0.001;
+                cameraPhi += y * 0.0005;
+                cameraPhi = Math.max(0.2, Math.min(Math.PI - 0.2, cameraPhi));
+            }
+        }
+
+        function onMouseUp(event) {
+            isDragging = false;
+        }
+
+        function onMouseLeave(event) {
+            isDragging = false;
+        }
+
+        function onWheel(event) {
+            // Only handle wheel events when not in analysis mode
+            if (isAnalysisMode) {
+                orthoCamera.zoom = Math.max(0.4, Math.min(3, orthoCamera.zoom - event.deltaY * 0.001));
+                orthoCamera.updateProjectionMatrix();
+            } else {
+                // Smooth zoom
+                camZ = Math.max(10, Math.min(80, camZ + event.deltaY * 0.05));
+                cameraRadius = camZ;
+            }
+            // Prevent page scrolling
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        function onResize() {
+            const container = renderer.domElement.parentElement;
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            
+            renderer.setSize(w, h);
+            
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            
+            const aspect = w / h;
+            orthoCamera.left = -16 * aspect;
+            orthoCamera.right = 16 * aspect;
+            orthoCamera.top = 16;
+            orthoCamera.bottom = -16;
+            orthoCamera.updateProjectionMatrix();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const delta = clock.getDelta();
+            const elapsed = clock.getElapsedTime();
+            
+            if (nebulaMaterial) {
+                nebulaMaterial.uniforms.u_time.value = elapsed;
+            }
+            
+            if (physicsActive && planetMeshes.length > 1) {
+                for (let i = 0; i < planetMeshes.length; i++) {
+                    const pA = planetMeshes[i];
+                    const forceAcc = new THREE.Vector3();
+                    
+                    for (let j = 0; j < planetMeshes.length; j++) {
+                        if (i === j) continue;
+                        const pB = planetMeshes[j];
+                        
+                        const dir = new THREE.Vector3().subVectors(pB.currPos, pA.currPos);
+                        const distSq = dir.lengthSq();
+                        const dist = Math.sqrt(distSq) || 0.01;
+                        
+                        if (dist < 12) {
+                            dir.normalize();
+                            
+                            const sameCategory = pA.record.category === pB.record.category;
+                            const positiveA = pA.record.valence >= 0;
+                            const positiveB = pB.record.valence >= 0;
+                            const polarAgreement = positiveA === positiveB;
+                            
+                            let forceMag = 0;
+                            if (sameCategory) {
+                                forceMag = 0.035 / (distSq + 0.4);
+                            } else if (polarAgreement) {
+                                forceMag = 0.012 / (distSq + 0.4);
+                            } else {
+                                forceMag = -0.045 / (distSq + 0.4);
+                            }
+                            
+                            forceMag *= (pA.record.intensity * pB.record.intensity);
+                            forceAcc.add(dir.multiplyScalar(forceMag));
+                        }
+                    }
+                    
+                    const springStrength = 0.08;
+                    const toAnchor = new THREE.Vector3().subVectors(pA.basePos, pA.currPos);
+                    forceAcc.add(toAnchor.multiplyScalar(springStrength));
+                    
+                    pA.vel.add(forceAcc.multiplyScalar(delta * 3));
+                    pA.vel.clampLength(0, 1.5);
+                    pA.currPos.add(pA.vel);
+                    pA.mesh.position.copy(pA.currPos);
+                }
+            } else {
+                for (let i = 0; i < planetMeshes.length; i++) {
+                    const pA = planetMeshes[i];
+                    pA.currPos.lerp(pA.basePos, 0.06);
+                    pA.mesh.position.copy(pA.currPos);
+                    pA.vel.set(0, 0, 0);
+                }
+            }
+            
+            planetMeshes.forEach(pm => {
+                pm.mesh.children[0].rotation.y += 0.01;
+                if (pm.mesh.children[1]) {
+                    pm.mesh.children[1].rotation.z -= 0.004;
+                }
+                
+                const isSelected = activePlanet && pm.record.id === activePlanet.id;
+                if (isSelected && pm.mesh.children[2]) {
+                    const ring = pm.mesh.children[2];
+                    const scale = 1.6 + Math.sin(elapsed * 6) * 0.15;
+                    ring.scale.set(scale, scale, scale);
+                    ring.material.opacity = 0.7 + Math.sin(elapsed * 6) * 0.2;
+                }
+            });
+            
+            if (isAnalysisMode) {
+                orthoCamera.position.set(0, 0, 30);
+                orthoCamera.lookAt(0, 0, 0);
+                
+                if (projectionPlane === 'PA') {
+                    orthoCamera.rotation.set(0, 0, 0);
+                } else if (projectionPlane === 'PD') {
+                    orthoCamera.position.set(0, 30, 0);
+                    orthoCamera.lookAt(0, 0, 0);
+                } else if (projectionPlane === 'AD') {
+                    orthoCamera.position.set(30, 0, 0);
+                    orthoCamera.lookAt(0, 0, 0);
+                }
+                
+                renderer.render(scene, orthoCamera);
+            } else {
+                // Always update camera from orbit controls for smooth experience
+                cameraRadius = camZ;
+                const targetX = cameraRadius * Math.sin(cameraPhi) * Math.sin(cameraTheta);
+                const targetY = cameraRadius * Math.cos(cameraPhi);
+                const targetZ = cameraRadius * Math.sin(cameraPhi) * Math.cos(cameraTheta);
+                
+                // Smoothly interpolate camera position
+                camera.position.x += (targetX - camera.position.x) * 0.15;
+                camera.position.y += (targetY - camera.position.y) * 0.15;
+                camera.position.z += (targetZ - camera.position.z) * 0.15;
+                
+                // Always look at center
+                camera.lookAt(0, 0, 0);
+                
+                renderer.render(scene, camera);
+            }
+        }
+
+        function updatePlanets() {
+            planetMeshes.forEach(pm => scene.remove(pm.mesh));
+            planetMeshes = [];
+            
+            if (records.length === 0) return;
+            
+            const counts = {};
+            records.forEach(r => counts[r.category] = (counts[r.category] || 0) + 1);
+            let dominantCat = 'Serenity';
+            let maxCount = 0;
+            Object.entries(counts).forEach(([cat, count]) => {
+                if (count > maxCount) {
+                    maxCount = count;
+                    dominantCat = cat;
+                }
+            });
+            
+            const categoryColors = {
+                Joy: '#f59e0b',
+                Serenity: '#059669',
+                Sadness: '#1d4ed8',
+                Anger: '#be123c',
+                Fear: '#6d28d9',
+                Wonder: '#0891b2'
+            };
+            
+            if (nebulaMaterial) {
+                nebulaMaterial.uniforms.u_mood_color.value = new THREE.Color(categoryColors[dominantCat] || '#1e1b4b');
+            }
+            
+            const sortedRecords = [...records].sort((a, b) => b.createdAt - a.createdAt);
+            const maxToShow = Math.max(1, Math.floor((timeThreshold / 100) * sortedRecords.length));
+            const visibleRecords = sortedRecords.slice(0, maxToShow);
+            
+            visibleRecords.forEach((rec) => {
+                const radius = 0.3 + rec.intensity * 0.5;
+                const x = rec.valence * 12;
+                const y = rec.arousal * 12;
+                const z = rec.dominance * 12;
+                
+                const group = new THREE.Group();
+                group.position.set(x, y, z);
+                
+                const sphereGeo = new THREE.SphereGeometry(radius, 32, 32);
+                const sphereMat = new THREE.MeshStandardMaterial({
+                    color: new THREE.Color(rec.color),
+                    roughness: 0.25,
+                    metalness: 0.1,
+                    emissive: new THREE.Color(rec.color),
+                    emissiveIntensity: 0.45
+                });
+                const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+                group.add(sphere);
+                
+                const ringGeo = new THREE.RingGeometry(radius * 1.8 - 0.04, radius * 1.8 + 0.04, 32);
+                const ringMat = new THREE.MeshBasicMaterial({
+                    color: new THREE.Color(rec.color),
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0.35
+                });
+                const ring = new THREE.Mesh(ringGeo, ringMat);
+                ring.rotation.x = Math.PI / 2.5;
+                ring.rotation.y = Math.PI / 8;
+                group.add(ring);
+                
+                const highlightGeo = new THREE.RingGeometry(radius * 2.4 - 0.02, radius * 2.4 + 0.02, 32);
+                const highlightMat = new THREE.MeshBasicMaterial({
+                    color: 0xffffff,
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0
+                });
+                const highlight = new THREE.Mesh(highlightGeo, highlightMat);
+                highlight.rotation.x = Math.PI / 2;
+                group.add(highlight);
+                
+                scene.add(group);
+                
+                planetMeshes.push({
+                    mesh: group,
+                    record: rec,
+                    basePos: new THREE.Vector3(x, y, z),
+                    currPos: new THREE.Vector3(x, y, z),
+                    vel: new THREE.Vector3((Math.random() - 0.5) * 0.05, (Math.random() - 0.5) * 0.05, (Math.random() - 0.5) * 0.05)
+                });
+            });
+        }
+
+        function updateHUD() {
+            const domMood = document.getElementById('dominant-mood');
+            const moodDesc = document.getElementById('mood-desc');
+            const statP = document.getElementById('stat-p');
+            const statA = document.getElementById('stat-a');
+            const statD = document.getElementById('stat-d');
+            
+            if (records.length === 0) {
+                domMood.textContent = '未探测到星体';
+                domMood.style.color = '#64748b';
+                moodDesc.textContent = '请发射情绪记录以孵化星系。';
+                statP.textContent = '0.00';
+                statA.textContent = '0.00';
+                statD.textContent = '0.00';
+                return;
+            }
+            
+            const counts = {};
+            records.forEach(r => counts[r.category] = (counts[r.category] || 0) + 1);
+            let dominantCat = 'Serenity';
+            let maxCount = 0;
+            Object.entries(counts).forEach(([cat, count]) => {
+                if (count > maxCount) {
+                    maxCount = count;
+                    dominantCat = cat;
+                }
+            });
+            
+            const moodInfo = {
+                Joy: { title: '绚烂极光星云 (Auroral Joy)', color: '#fbbf24', desc: '你的精神世界充满高昂而明亮的正向反馈，建议分享这份喜悦。' },
+                Serenity: { title: '温和潮汐星云 (Tidal Serenity)', color: '#34d399', desc: '你处于高心理安全区，头脑清晰，情绪稳定而节制。' },
+                Sadness: { title: '静谧暗物质流 (Deep Melancholy)', color: '#60a5fa', desc: '你当前星系引力偏低，情绪正处于温柔的潮退期与内心反思期。' },
+                Anger: { title: '超新星爆发带 (Supernova Rage)', color: '#f87171', desc: '星云温度极高，伴随剧烈的心理博弈与冲突警觉，建议通过深呼吸降温。' },
+                Fear: { title: '引力黑洞边缘 (Nebulous Dread)', color: '#a78bfa', desc: '高频震荡，掌控感较低，正处于对未知的警觉防御机制中。' },
+                Wonder: { title: '瑰丽深空奇迹 (Cosmic Wonder)', color: '#22d3ee', desc: '内心充满因庞大而神秘的事物带来的震撼，创造力充沛。' }
+            };
+            
+            const info = moodInfo[dominantCat] || moodInfo.Serenity;
+            domMood.textContent = info.title;
+            domMood.style.color = info.color;
+            moodDesc.textContent = info.desc;
+            
+            const avgP = (records.reduce((a, r) => a + r.valence, 0) / records.length).toFixed(2);
+            const avgA = (records.reduce((a, r) => a + r.arousal, 0) / records.length).toFixed(2);
+            const avgD = (records.reduce((a, r) => a + r.dominance, 0) / records.length).toFixed(2);
+            statP.textContent = avgP;
+            statA.textContent = avgA;
+            statD.textContent = avgD;
+        }
+
+        function inspectPlanet(planet) {
+            activePlanet = planet;
+            
+            let pText = '';
+            if (planet.valence >= 0.4) {
+                pText += '【积极效价 (Pleasant)】这颗星体流露出明亮的能量。积极效价在心理学上代表着安全的神经系统反馈。';
+            } else if (planet.valence <= -0.4) {
+                pText += '【消极效价 (Unpleasant)】该情绪展现出深沉的回避性。负向效价往往是自我保护反应的激活状态。';
+            } else {
+                pText += '【中性效价 (Neutral)】情绪效价接近零界点，表明处于平和过渡或情感休整的灰度区间。';
+            }
+            
+            if (planet.arousal >= 0.4) {
+                pText += '星体的超高亮度与膨胀感来自于高唤醒度(Arousal)，这往往伴随着交感神经活跃，使人充满倾诉与行动力。';
+            } else if (planet.arousal <= -0.4) {
+                pText += '其低频、微缩的波形则代表着低唤醒度(Arousal)，副交感神经占主导，内心倾向于自我消化和独处沉淀。';
+            } else {
+                pText += '其中等的星光波动代表唤醒度适中，处于专注而平稳的认知感知状态。';
+            }
+            
+            if (planet.dominance >= 0.4) {
+                pText += '外环稳定，说明主导权(Dominance)较高，个体感知到强大的资源自足和环境控制力。';
+            } else if (planet.dominance <= -0.4) {
+                pText += '外环颤抖甚至断裂，暗示主导权极低，个体在局势面前感到无助、受制于人或处于妥协状态。';
+            } else {
+                pText += '外环均衡，表示对自身境遇拥有适度的理性掌控。';
+            }
+            
+            let suggestion = '';
+            if (planet.category === 'Anger' || planet.category === 'Fear') {
+                suggestion = '建议：此为高唤醒压力信号，宇宙粒子出现湍流。建议通过3秒吸气-6秒呼气的宇宙呼吸法，降低系统能量。';
+            } else if (planet.category === 'Sadness') {
+                suggestion = '建议：情绪效价处于重力塌陷区。不要强迫自己快乐，允许星体在黑暗中安静发散，这是情感复苏的必经之路。';
+            } else if (planet.category === 'Joy' || planet.category === 'Serenity') {
+                suggestion = '建议：积极能量星体已稳定成型。可以长按此星，使其引力波波及周围星体，扩散并锚定这份心流。';
+            } else {
+                suggestion = '建议：星云状态十分独特，适合展开深层日记记录，探究情绪背后的潜意识源头。';
+            }
+            
+            const date = new Date(planet.createdAt);
+            const dateStr = date.toLocaleString('zh-CN', {
+                month: 'numeric',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            const valenceDisplay = planet.valence >= 0 ? `+${planet.valence.toFixed(1)}` : planet.valence.toFixed(1);
+            const arousalDisplay = planet.arousal >= 0 ? `+${planet.arousal.toFixed(1)}` : planet.arousal.toFixed(1);
+            const dominanceDisplay = planet.dominance >= 0 ? `+${planet.dominance.toFixed(1)}` : planet.dominance.toFixed(1);
+            
+            const container = document.getElementById('inspector-container');
+            container.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex justify-between items-start">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full inline-block animate-ping" style="background-color: ${planet.color}"></span>
+                            <span class="text-xs font-bold font-mono text-slate-200">
+                                星体 ID: #${planet.id} (${CATEGORY_INFO[planet.category].label.split(' ')[0]})
+                            </span>
+                        </div>
+                        <span class="text-[10px] text-slate-500 font-mono">
+                            ${dateStr}
+                        </span>
+                    </div>
+                    <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800 text-xs leading-relaxed text-slate-300 italic">
+                        "${planet.content}"
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5 text-center">
+                        <div class="bg-slate-900 p-1.5 rounded border border-slate-700">
+                            <div class="text-[9px] text-slate-500 font-mono">P (愉悦)</div>
+                            <div class="text-xs font-bold text-red-400">${valenceDisplay}</div>
+                        </div>
+                        <div class="bg-slate-900 p-1.5 rounded border border-slate-700">
+                            <div class="text-[9px] text-slate-500 font-mono">A (唤醒)</div>
+                            <div class="text-xs font-bold text-emerald-400">${arousalDisplay}</div>
+                        </div>
+                        <div class="bg-slate-900 p-1.5 rounded border border-slate-700">
+                            <div class="text-[9px] text-slate-500 font-mono">D (掌控)</div>
+                            <div class="text-xs font-bold text-blue-400">${dominanceDisplay}</div>
+                        </div>
+                        <div class="bg-slate-900 p-1.5 rounded border border-slate-700">
+                            <div class="text-[9px] text-slate-500 font-mono">强度</div>
+                            <div class="text-xs font-bold text-amber-400">${Math.round(planet.intensity * 100)}%</div>
+                        </div>
+                    </div>
+                    <div class="text-[11px] leading-relaxed text-slate-400 p-3 bg-slate-900/40 rounded-lg border border-dashed border-slate-800 font-mono">
+                        <div class="text-slate-300 font-bold mb-1 flex items-center gap-1">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            <span>多维心理共振分析:</span>
+                        </div>
+                        <p class="whitespace-pre-line text-xs leading-relaxed">${pText}\n\n${suggestion}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('inspector-section').scrollIntoView({ behavior: 'smooth' });
+            
+            const freqMap = { Joy: 659.25, Serenity: 587.33, Sadness: 349.23, Anger: 220, Fear: 277.18, Wonder: 783.99 };
+            playBell(freqMap[planet.category] || 440);
+        }
+
+        function triggerShockwave(record) {
+            const pCount = 80;
+            const geo = new THREE.BufferGeometry();
+            const pos = [];
+            const vel = [];
+            
+            const x = record.valence * 12;
+            const y = record.arousal * 12;
+            const z = record.dominance * 12;
+            
+            for (let i = 0; i < pCount; i++) {
+                pos.push(x, y, z);
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(Math.random() * 2 - 1);
+                const speed = 0.05 + Math.random() * 0.1;
+                vel.push(new THREE.Vector3(
+                    Math.sin(phi) * Math.cos(theta) * speed,
+                    Math.sin(phi) * Math.sin(theta) * speed,
+                    Math.cos(phi) * speed
+                ));
+            }
+            
+            geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+            const mat = new THREE.PointsMaterial({
+                color: new THREE.Color(record.color),
+                size: 0.15,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                opacity: 0.9
+            });
+            
+            const particles = new THREE.Points(geo, mat);
+            scene.add(particles);
+            
+            let frame = 0;
+            function anim() {
+                frame++;
+                const positions = particles.geometry.attributes.position.array;
+                for (let i = 0; i < pCount; i++) {
+                    positions[i*3] += vel[i].x;
+                    positions[i*3+1] += vel[i].y;
+                    positions[i*3+2] += vel[i].z;
+                    vel[i].multiplyScalar(0.97);
+                }
+                particles.geometry.attributes.position.needsUpdate = true;
+                mat.opacity = 0.9 * (1 - frame / 60);
+                
+                if (frame < 60) {
+                    requestAnimationFrame(anim);
+                } else {
+                    scene.remove(particles);
+                    particles.geometry.dispose();
+                    mat.dispose();
+                }
+            }
+            anim();
+        }
+
+        function initUI() {
+            const presetsContainer = document.getElementById('presets');
+            MOOD_PRESETS.forEach((preset, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'preset-btn';
+                btn.textContent = preset.name;
+                btn.onclick = () => {
+                    document.getElementById('content').value = preset.content;
+                    document.getElementById('valence').value = preset.valence * 100;
+                    document.getElementById('arousal').value = preset.arousal * 100;
+                    document.getElementById('dominance').value = preset.dominance * 100;
+                    document.getElementById('intensity').value = preset.intensity * 100;
+                    selectedCategory = preset.category;
+                    selectedColor = preset.color;
+                    updateSliderValues();
+                    updateColorPicker();
+                    
+                    const freqMap = { Joy: 523.25, Serenity: 659.25, Sadness: 392, Anger: 220, Fear: 311.13, Wonder: 783.99 };
+                    playBell(freqMap[preset.category] || 440);
+                };
+                presetsContainer.appendChild(btn);
+            });
+            
+            const colorContainer = document.getElementById('color-picker');
+            Object.entries(CATEGORY_INFO).forEach(([cat, info]) => {
+                const colorDiv = document.createElement('div');
+                colorDiv.className = 'color-option' + (cat === selectedCategory ? ' selected' : '');
+                colorDiv.style.backgroundColor = info.color;
+                colorDiv.title = info.label;
+                colorDiv.onclick = () => {
+                    selectedCategory = cat;
+                    selectedColor = info.color;
+                    updateColorPicker();
+                };
+                colorContainer.appendChild(colorDiv);
+            });
+            
+            document.getElementById('content').addEventListener('input', (e) => {
+                document.getElementById('char-count').textContent = e.target.value.length + ' / 500';
+            });
+            
+            ['valence', 'arousal', 'dominance', 'intensity'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateSliderValues);
+            });
+            
+            document.getElementById('emotion-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const content = document.getElementById('content').value;
+                if (!content.trim()) return;
+                
+                const newRecord = {
+                    id: Date.now(),
+                    content,
+                    valence: parseFloat(document.getElementById('valence').value) / 100,
+                    arousal: parseFloat(document.getElementById('arousal').value) / 100,
+                    dominance: parseFloat(document.getElementById('dominance').value) / 100,
+                    intensity: parseFloat(document.getElementById('intensity').value) / 100,
+                    category: selectedCategory,
+                    color: selectedColor,
+                    createdAt: Date.now()
+                };
+                
+                records.unshift(newRecord);
+                saveData();
+                updateHUD();
+                updatePlanets();
+                inspectPlanet(newRecord);
+                triggerShockwave(newRecord);
+                
+                playBell(587.33 * (1 + newRecord.valence * 0.2));
+                document.getElementById('content').value = '';
+                document.getElementById('char-count').textContent = '0 / 500';
+            });
+            
+            document.getElementById('mute-btn').addEventListener('click', () => {
+                isMuted = !isMuted;
+                const btn = document.getElementById('mute-btn');
+                if (isMuted) {
+                    btn.classList.remove('active');
+                    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon></svg><span>音景：已静音</span>';
+                } else {
+                    initAudio();
+                    btn.classList.add('active');
+                    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span>音景：已启振 (PAD Synth)</span>';
+                }
+                updateAudio();
+            });
+            
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    isAnalysisMode = btn.dataset.mode === 'analysis';
+                    document.getElementById('analysis-panel').classList.toggle('show', isAnalysisMode);
+                    if (axesGroup) axesGroup.visible = isAnalysisMode;
+                    const grid = scene.getObjectByName('grid');
+                    if (grid) grid.visible = !isAnalysisMode;
+                });
+            });
+            
+            document.querySelectorAll('.projection-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.projection-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    projectionPlane = btn.dataset.plane;
+                });
+            });
+            
+            document.getElementById('time-slider').addEventListener('input', (e) => {
+                timeThreshold = parseInt(e.target.value);
+                document.getElementById('time-value').textContent = timeThreshold + '% 历史跨度';
+                updatePlanets();
+            });
+            
+            document.getElementById('physics-btn').addEventListener('click', () => {
+                physicsActive = !physicsActive;
+                const btn = document.getElementById('physics-btn');
+                btn.classList.toggle('active', physicsActive);
+                btn.textContent = physicsActive ? '🟢 动态引力场' : '🔴 静态极坐标';
+            });
+            
+            document.getElementById('reset-btn').addEventListener('click', () => {
+                if (confirm('确定要重置并加载预设的心理学星云数据吗？')) {
+                    records = SEED_EMOTIONS.map((e, i) => ({ ...e, id: Date.now() + i }));
+                    saveData();
+                    updateHUD();
+                    updatePlanets();
+                    activePlanet = null;
+                    document.getElementById('inspector-container').innerHTML = `
+                        <div class="py-8 text-center text-slate-500 space-y-2">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" class="mx-auto animate-bounce">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                            <p class="text-xs font-mono">暂无选中的星体</p>
+                            <p class="text-[10px] text-slate-600 px-4">
+                                请在3D宇宙中用鼠标点击任意情绪星体，或发射新的情绪，以解析深度心理学共振报告。
+                            </p>
+                        </div>
+                    `;
+                    playBell(220);
+                }
+            });
+            
+            document.getElementById('clear-btn').addEventListener('click', () => {
+                if (confirm('确定要清空宇宙里的所有情绪星体吗？')) {
+                    records = [];
+                    saveData();
+                    updateHUD();
+                    updatePlanets();
+                    activePlanet = null;
+                    document.getElementById('inspector-container').innerHTML = `
+                        <div class="py-8 text-center text-slate-500 space-y-2">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" class="mx-auto animate-bounce">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                            <p class="text-xs font-mono">暂无选中的星体</p>
+                            <p class="text-[10px] text-slate-600 px-4">
+                                请在3D宇宙中用鼠标点击任意情绪星体，或发射新的情绪，以解析深度心理学共振报告。
+                            </p>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        function updateSliderValues() {
+            const val = document.getElementById('valence').value / 100;
+            const aro = document.getElementById('arousal').value / 100;
+            const dom = document.getElementById('dominance').value / 100;
+            const inten = document.getElementById('intensity').value / 100;
+            
+            document.getElementById('valence-value').textContent = val.toFixed(2);
+            document.getElementById('arousal-value').textContent = aro.toFixed(2);
+            document.getElementById('dominance-value').textContent = dom.toFixed(2);
+            document.getElementById('intensity-value').textContent = inten.toFixed(2);
+        }
+
+        function updateColorPicker() {
+            document.querySelectorAll('.color-option').forEach((div, i) => {
+                const cat = Object.keys(CATEGORY_INFO)[i];
+                div.classList.toggle('selected', cat === selectedCategory);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initThree();
+            initUI();
+            loadData();
+        });
+    </script>
+</body>
+</html>
